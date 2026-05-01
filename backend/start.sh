@@ -13,10 +13,13 @@ sleep 2
 
 # 激活虚拟环境
 if [ -d "venv" ]; then
-    echo "激活虚拟环境..."
+    echo "激活虚拟环境 (venv)..."
     source venv/bin/activate
+elif [ -d ".venv" ]; then
+    echo "激活虚拟环境 (.venv)..."
+    source .venv/bin/activate
 else
-    echo "错误：找不到虚拟环境 venv 目录"
+    echo "错误：找不到虚拟环境目录 (venv 或 .venv)"
     exit 1
 fi
 
